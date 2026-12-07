@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactElement } from "react"
 import type { Note } from "../types"
 import useAuth from "../context/useAuth"
-import { useNavigate } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { getNotes } from "../api/notes"
 import Loader from "../components/Loader"
 
@@ -63,6 +63,9 @@ const Dashboard = ():ReactElement => {
         <button onClick={handleLogout} className="rounded-lg px-4 py-2 text-sm font-medium text-stone-600 transition hover:bg-stone-100 hover:text-stone-900">
           Logout
           </button> 
+          <Link to="/profile" className="text-sm font-medium text-stone-600 transition hover:text-indigo-600">
+          Profile
+         </Link>
        </div>
       </header>
 
@@ -70,16 +73,16 @@ const Dashboard = ():ReactElement => {
        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h2 className="text-2xl font-semibold tracking-tight text-stone-900">
-            Welcome Back {user?.name ? `, ${user.name}` : ""}
+            Welcome Back{user?.name ? `, ${user.name}` : ""}
           </h2>
           <p className="mt-2 text-sm text-stone-500">
             Keep your thoughts and ideas organized.
           </p>
         </div>
         <div className="flex items-center gap-3">
-         <button type="button" onClick={()=>navigate("/notes/new")} className="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-700">
+         <Link to="/notes/new" className="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-700">
           + New Note
-         </button>
+         </Link>
          
         </div>
        </div>
@@ -102,7 +105,7 @@ const Dashboard = ():ReactElement => {
        {!loading && !error && notes.length > 0 && (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
          {notes.map((note)=>(
-          <article key={note.id} onClick={()=>navigate(`/notes/${note.id}/edit`)} className="cursor-pointer rounded-xl border border-stone-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+          <Link key={note.id} to={`/notes/${note.id}/edit`} className="block rounded-xl border border-stone-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
            <h3 className="truncate text-base font-semibold text-stone-900">
             {note.title}
            </h3>
@@ -114,7 +117,7 @@ const Dashboard = ():ReactElement => {
               Updated {formatDate(note.updated_at)}
             </p>
            </div>
-          </article>
+          </Link>
          ))}
         </div>
        )}
